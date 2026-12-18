@@ -4,6 +4,19 @@ const campoMensagem = document.getElementById("mensagem");
 const formulario = document.getElementById("formulario");
 const areaMensagens = document.getElementById("mensagens");
 
+ function adicionarMensagem(texto, remetente){
+        const novaMensagem = document.createElement("div");
+        novaMensagem.className = "mensagem";
+        
+        if(remetente === "usuario"){
+                    novaMensagem.className = "mensagem mensagem-usuario";        }
+        else{
+            novaMensagem.className = "mensagem mensagem-ia";
+        }
+        novaMensagem.textContent= texto;
+        areaMensagens.appendChild(novaMensagem);
+    }
+
 campoMensagem.addEventListener("input", function(){
     console.log(campoMensagem.value)
 })

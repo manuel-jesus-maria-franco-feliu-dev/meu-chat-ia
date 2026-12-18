@@ -46,6 +46,10 @@ form{
     text-align: right;
 }
 
+.mensagem-ia{
+    text-align: left;
+}
+
 button{
     background-color: #2563eb;
     color: white;
