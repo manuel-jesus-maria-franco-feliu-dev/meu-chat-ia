@@ -27,12 +27,14 @@ def chat():
     if mensagem == "": 
         return jsonify({"erro": "Digite uma mensagem."}), 400
 
-    resposta_ia = client.chat.completions.create(model="openai/gpt-oss-20b", messages=[
-    {"role": "user", "content": mensagem}])
-    resposta = resposta_ia.choices[0].message.content
-    return jsonify({"resposta": resposta})
-
-
+    try:
+        resposta_ia = client.chat.completions.create(model="openai/gpt-oss-20b",
+    messages=[{"role": "user", "content": mensagem}]
+)
+        resposta = resposta_ia.choices[0].message.content
+        return jsonify({"resposta": resposta})
+    except Exception as erro:
+        return jsonify({"erro": "Não foi possível obter uma resposta da IA."}), 500
 
 #Executa o servidor local
 if __name__ == "__main__":

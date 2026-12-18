@@ -19,6 +19,7 @@ const areaMensagens = document.getElementById("mensagens");
 
 campoMensagem.addEventListener("input", function(){
     console.log(campoMensagem.value)
+    campoMensagem.style.height = "auto";
 })
 
 formulario.addEventListener("submit", async function(event){
