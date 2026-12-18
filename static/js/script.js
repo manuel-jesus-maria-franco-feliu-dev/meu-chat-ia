@@ -4,23 +4,30 @@ const campoMensagem = document.getElementById("mensagem");
 const formulario = document.getElementById("formulario");
 const areaMensagens = document.getElementById("mensagens");
 
- function adicionarMensagem(texto, remetente){
-        const novaMensagem = document.createElement("div");
-        novaMensagem.className = "mensagem";
-        
-        if(remetente === "usuario"){
-                    novaMensagem.className = "mensagem mensagem-usuario";        }
-        else{
-            novaMensagem.className = "mensagem mensagem-ia";
-        }
-        novaMensagem.textContent= texto;
-        areaMensagens.appendChild(novaMensagem);
+ function adicionarMensagem(texto, remetente) {
+    const novaMensagem = document.createElement("div");
+    novaMensagem.classList.add("mensagem", `mensagem-${remetente}`);
+
+    if (remetente === "ia") {
+        // Converte Markdown (**, ###, -, etc.) para HTML formatado
+        novaMensagem.innerHTML = marked.parse(texto);
+    } else {
+        // Mantém o texto do usuário seguro (sem interpretar HTML)
+        novaMensagem.textContent = texto;
     }
 
-campoMensagem.addEventListener("input", function(){
-    console.log(campoMensagem.value)
-    campoMensagem.style.height = "auto";
-})
+    areaMensagens.appendChild(novaMensagem);
+    // Rola automaticamente para a última mensagem
+    areaMensagens.scrollTop = areaMensagens.scrollHeight;
+}
+
+// Enviar com Enter e quebrar linha com Shift + Enter
+campoMensagem.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault(); // Evita pular linha
+        formulario.dispatchEvent(new Event("submit")); // Dispara o envio do formulário
+    }
+});
 
 formulario.addEventListener("submit", async function(event){
     event.preventDefault();
