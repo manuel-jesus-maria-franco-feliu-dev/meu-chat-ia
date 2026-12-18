@@ -21,7 +21,7 @@ campoMensagem.addEventListener("input", function(){
     console.log(campoMensagem.value)
 })
 
-formulario.addEventListener("submit", function(event){
+formulario.addEventListener("submit", async function(event){
     event.preventDefault();
     const mensagem = campoMensagem.value.trim();
     
@@ -30,7 +30,8 @@ formulario.addEventListener("submit", function(event){
     }        
     else{
         adicionarMensagem(mensagem, "usuario")
-        fetch("/chat", {
+        
+        const respostaServidor = await fetch("/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -39,6 +40,8 @@ formulario.addEventListener("submit", function(event){
                 mensagem: mensagem
             })
         });
+        const dados = await respostaServidor.json();
+        adicionarMensagem(dados.resposta, "ia");
         
         //const novaMensagem = document.createElement("div");
         //novaMensagem.className = "mensagem mensagem-usuario";
