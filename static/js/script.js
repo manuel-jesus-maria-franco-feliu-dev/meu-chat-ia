@@ -29,13 +29,22 @@ formulario.addEventListener("submit", function(event){
         console.log("mensagem vazia")
     }        
     else{
+        adicionarMensagem(mensagem, "usuario")
+        fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                mensagem: mensagem
+            })
+        });
+        
+        //const novaMensagem = document.createElement("div");
+        //novaMensagem.className = "mensagem mensagem-usuario";
+        //novaMensagem.textContent = mensagem;
+        //areaMensagens.appendChild(novaMensagem);
         console.log(mensagem);
-        const novaMensagem = document.createElement("div");
-        novaMensagem.className = "mensagem mensagem-usuario";
-        novaMensagem.textContent = mensagem;
-        areaMensagens.appendChild(novaMensagem);
         campoMensagem.value = ""
     } 
 });
-
-console.log(campoMensagem);
